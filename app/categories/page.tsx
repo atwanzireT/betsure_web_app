@@ -1,0 +1,2 @@
+import CrudPage from '../../components/CrudPage';
+export default function Page(){return <CrudPage title="Categories" subtitle="Tip categories." table="tip_categories" columns={['id','name','is_paid','is_active','sort_order','revenue_share_percent','created_at']} fields={[{name:'name'},{name:'is_paid',type:'checkbox'},{name:'is_active',type:'checkbox'},{name:'sort_order',type:'number'},{name:'revenue_share_percent',type:'number'}]}/>}

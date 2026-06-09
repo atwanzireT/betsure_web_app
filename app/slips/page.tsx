@@ -1,0 +1,2 @@
+import CrudPage from '../../components/CrudPage';
+export default function Page(){return <CrudPage title="Bet Slips" subtitle="Manage bet slips." table="bet_slips" columns={['id','title','category_id','total_odds','analysis_by','is_paid','status','slip_date','created_at']} fields={[{name:'title'},{name:'category_id',type:'number'},{name:'total_odds',type:'number'},{name:'analysis_by'},{name:'is_paid',type:'checkbox'},{name:'status'},{name:'slip_date',type:'date'}]}/>}

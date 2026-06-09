@@ -1,0 +1,2 @@
+import CrudPage from '../../components/CrudPage';
+export default function Page(){return <CrudPage title="Referrals" subtitle="Uses referrals table." table="referrals" columns={['id','referrer_id','referred_user_id','bonus_days','is_claimed','created_at']} fields={[{name:'referrer_id',type:'number'},{name:'referred_user_id',type:'number'},{name:'bonus_days',type:'number'},{name:'is_claimed',type:'checkbox'}]}/>}

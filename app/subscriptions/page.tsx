@@ -1,0 +1,2 @@
+import CrudPage from '../../components/CrudPage';
+export default function Page(){return <CrudPage title="User Subscriptions" subtitle="Uses user_subscriptions table." table="user_subscriptions" columns={['id','user_id','plan_id','payment_id','starts_at','ends_at','is_active','created_at']} fields={[{name:'user_id',type:'number'},{name:'plan_id',type:'number'},{name:'payment_id',type:'number'},{name:'starts_at',type:'datetime-local'},{name:'ends_at',type:'datetime-local'},{name:'is_active',type:'checkbox'}]}/>}
