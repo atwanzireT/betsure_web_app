@@ -45,6 +45,18 @@ function optionValue(value: any) {
   return String(value);
 }
 
+function localDateTimeValue() {
+  const date = new Date();
+  date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+  return date.toISOString().slice(0, 16);
+}
+
+function localDateValue() {
+  const date = new Date();
+  date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+  return date.toISOString().slice(0, 10);
+}
+
 export default function CrudPage({ title, subtitle, table, columns, fields, order = 'id' }: Props) {
   const [rows, setRows] = useState<any[]>([]);
   const [form, setForm] = useState<any>({});
@@ -97,12 +109,19 @@ export default function CrudPage({ title, subtitle, table, columns, fields, orde
   useEffect(() => { load(); }, []);
   useEffect(() => { if (lookupFields.length) loadLookups(); }, [lookupFields.join('|')]);
 
+  function defaultFieldValue(f: Field) {
+    if (form[f.name] !== undefined) return form[f.name];
+    if (f.defaultValue === 'now' && f.type === 'datetime-local') return localDateTimeValue();
+    if (f.defaultValue === 'today' && f.type === 'date') return localDateValue();
+    return f.defaultValue;
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     try {
       const row: any = {};
       fields.forEach(f => {
-        let v = form[f.name] ?? f.defaultValue;
+        let v = defaultFieldValue(f);
         if (v === '' || v === undefined) return;
         if (f.type === 'number') v = Number(v);
         if (f.type === 'checkbox') v = !!v;
@@ -130,7 +149,7 @@ export default function CrudPage({ title, subtitle, table, columns, fields, orde
   }
 
   function renderField(f: Field) {
-    const fieldValue = form[f.name] ?? f.defaultValue ?? '';
+    const fieldValue = defaultFieldValue(f) ?? '';
 
     if (lookupConfigs[f.name]) {
       return <select className="input" value={fieldValue === true || fieldValue === false ? String(fieldValue) : fieldValue} required={f.required} onChange={e => setForm({ ...form, [f.name]: e.currentTarget.value })}>

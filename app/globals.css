@@ -45,6 +45,9 @@ html,body{max-width:100%;overflow-x:hidden}.shell{width:100%}.main{min-width:0}.
 @media(min-width:1180px){.recordGrid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}}
 
 /* Popup form organization */
+input[type=date],input[type=time],input[type=datetime-local]{color-scheme:dark;padding-right:10px}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator,input[type=datetime-local]::-webkit-calendar-picker-indicator{cursor:pointer;width:22px;height:22px;margin-left:8px;border-radius:8px;background-color:rgba(125,211,252,.22);filter:invert(1) brightness(1.7) saturate(1.3);opacity:1}
+input[type=date]::-webkit-calendar-picker-indicator:hover,input[type=time]::-webkit-calendar-picker-indicator:hover,input[type=datetime-local]::-webkit-calendar-picker-indicator:hover{background-color:rgba(125,211,252,.36)}
 .formModalCard{width:min(680px,100%)}
 .modalForm{display:grid;gap:12px}.modalForm .form-grid{margin:0}.formSubmitRow{grid-column:1/-1}.cleanStack{display:grid;gap:16px}.sectionHead .primaryBtn,.sectionHead .button{white-space:nowrap}.formModalCard textarea.input,.formModalCard textarea{min-height:110px;resize:vertical}.formModalCard label{display:grid;gap:7px;color:#cfe2f5;font-weight:700}.formModalCard .modalActions{align-items:center}.formModalCard .secondary,.formModalCard .primaryBtn{min-height:42px}
 @media(max-width:760px){.formModalCard{max-height:92vh}.sectionHead{display:grid;grid-template-columns:1fr;gap:12px}.sectionHead .primaryBtn,.sectionHead .button{width:100%}.formSubmitRow,.modalForm .modalActions{display:grid;grid-template-columns:1fr}.formModalCard .secondary,.formModalCard .primaryBtn,.formModalCard .btn,.formModalCard .button{width:100%}.cleanStack{gap:12px}}
