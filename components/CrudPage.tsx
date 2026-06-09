@@ -5,7 +5,7 @@ import AdminLayout from './AdminLayout';
 import StatusBadge from './StatusBadge';
 import { add, list, remove } from '../lib/supabase';
 
-type Field = { name: string; type?: string; placeholder?: string };
+type Field = { name: string; type?: string; placeholder?: string; required?: boolean; defaultValue?: string | number | boolean; options?: { label: string; value: string | number | boolean }[] };
 type LookupOption = { id: string | number; label: string };
 type LookupConfig = { table: string; order?: string; label: (row: any) => string };
 
@@ -27,6 +27,7 @@ const lookupConfigs: Record<string, LookupConfig> = {
   plan_id: { table: 'subscription_plans', order: 'name', label: r => `${r.name || 'Plan'} - UGX ${r.amount_ugx ?? 0} (#${r.id})` },
   payment_id: { table: 'payments', order: 'id', label: r => `${r.payment_reference || r.phone_number || `Payment #${r.id}`} - UGX ${r.amount_ugx ?? 0}` },
   partner_id: { table: 'revenue_share_partners', order: 'name', label: r => `${r.name || r.email || 'Partner'} (#${r.id})` },
+  bet_slip_id: { table: 'bet_slips', order: 'id', label: r => `${r.title || 'Bet Slip'} (#${r.id})` },
 };
 
 function isBadgeValue(value: any) {
@@ -101,7 +102,7 @@ export default function CrudPage({ title, subtitle, table, columns, fields, orde
     try {
       const row: any = {};
       fields.forEach(f => {
-        let v = form[f.name];
+        let v = form[f.name] ?? f.defaultValue;
         if (v === '' || v === undefined) return;
         if (f.type === 'number') v = Number(v);
         if (f.type === 'checkbox') v = !!v;
@@ -129,13 +130,21 @@ export default function CrudPage({ title, subtitle, table, columns, fields, orde
   }
 
   function renderField(f: Field) {
+    const fieldValue = form[f.name] ?? f.defaultValue ?? '';
+
     if (lookupConfigs[f.name]) {
-      return <select className="input" value={form[f.name] || ''} onChange={e => setForm({ ...form, [f.name]: e.currentTarget.value })}>
+      return <select className="input" value={fieldValue === true || fieldValue === false ? String(fieldValue) : fieldValue} required={f.required} onChange={e => setForm({ ...form, [f.name]: e.currentTarget.value })}>
         <option value="">Select {formatLabel(f.name)}</option>
         {(lookups[f.name] || []).map(option => <option key={String(option.id)} value={optionValue(option.id)}>{option.label}</option>)}
       </select>;
     }
-    return <input className="input" type={f.type === 'checkbox' ? 'checkbox' : f.type || 'text'} placeholder={f.placeholder || ''} value={f.type === 'checkbox' ? undefined : (form[f.name] || '')} checked={f.type === 'checkbox' ? !!form[f.name] : undefined} onChange={e => setForm({ ...form, [f.name]: f.type === 'checkbox' ? e.currentTarget.checked : e.currentTarget.value })} />;
+    if (f.options) {
+      return <select className="input" value={String(fieldValue)} required={f.required} onChange={e => setForm({ ...form, [f.name]: e.currentTarget.value })}>
+        <option value="">Select {formatLabel(f.name)}</option>
+        {f.options.map(option => <option key={String(option.value)} value={String(option.value)}>{option.label}</option>)}
+      </select>;
+    }
+    return <input className="input" type={f.type === 'checkbox' ? 'checkbox' : f.type || 'text'} required={f.required} placeholder={f.placeholder || ''} value={f.type === 'checkbox' ? undefined : String(fieldValue)} checked={f.type === 'checkbox' ? !!fieldValue : undefined} onChange={e => setForm({ ...form, [f.name]: f.type === 'checkbox' ? e.currentTarget.checked : e.currentTarget.value })} />;
   }
 
   return (

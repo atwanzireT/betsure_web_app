@@ -1,4 +1,3 @@
-import DataPage from '@/components/DataPage';
-export default function Page(){return <DataPage title="Bet Slips" table="bet_slips" fields={[
-{name:'title',label:'Title',required:true},{name:'category_id',label:'Category',type:'number'},{name:'total_odds',label:'Total Odds',type:'number'},{name:'analysis_by',label:'Analysis By'},{name:'is_paid',label:'Paid'},{name:'status',label:'Status'},{name:'slip_date',label:'Slip Date'}
-]}/>}
+import CrudPage from '../../components/CrudPage';
+const statuses = [{ label: 'Pending', value: 'pending' }, { label: 'Won', value: 'won' }, { label: 'Lost', value: 'lost' }];
+export default function Page(){return <CrudPage title="Bet Slips" subtitle="Manage bet slips." table="bet_slips" columns={['id','title','category_id','total_odds','analysis_by','is_paid','status','slip_date','created_at']} fields={[{name:'title',required:true},{name:'category_id',type:'number'},{name:'total_odds',type:'number',defaultValue:0},{name:'analysis_by'},{name:'is_paid',type:'checkbox',defaultValue:true},{name:'status',defaultValue:'pending',options:statuses},{name:'slip_date',type:'date'}]}/>}
