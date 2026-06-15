@@ -1,0 +1,2 @@
+import CrudPage from '../../components/CrudPage';
+export default function Page(){return <CrudPage title="Revenue Share" subtitle="Manage revenue share partners." table="revenue_share_partners" columns={['id','name','email','phone_number','share_percent','is_active','created_at']} fields={[{name:'name',required:true},{name:'email',type:'email'},{name:'phone_number'},{name:'share_percent',type:'number',required:true},{name:'is_active',type:'checkbox',defaultValue:true}]}/>}

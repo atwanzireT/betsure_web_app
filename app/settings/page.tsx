@@ -1,0 +1,2 @@
+import AdminLayout from '../../components/AdminLayout';
+export default function Page(){return <AdminLayout title="Settings" subtitle="Admin configuration."><section className="recordsPanel card"><div className="recordsHeader"><div><p className="eyebrow">SYSTEM</p><h3>Settings</h3></div></div><div className="emptyState">Settings controls can be added here when needed.</div></section></AdminLayout>}

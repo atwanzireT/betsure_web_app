@@ -1,0 +1,2 @@
+import CrudPage from '../../components/CrudPage';
+export default function Page(){return <CrudPage title="Auth Logs" subtitle="View authentication activity." table="auth_logs" columns={['id','user_id','username','event_type','success','ip_address','created_at']} fields={[{name:'user_id',type:'number'},{name:'username'},{name:'event_type',required:true},{name:'success',type:'checkbox'},{name:'ip_address'}]}/>}

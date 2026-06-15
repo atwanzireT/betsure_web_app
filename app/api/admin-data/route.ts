@@ -13,6 +13,7 @@ const allowedTables = new Set([
   'tip_categories',
   'user_subscriptions',
   'users',
+  'revenue_share_partners',
 ]);
 
 function json(message: string, status: number) {

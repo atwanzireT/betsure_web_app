@@ -1,8 +1,3 @@
-import { createClient } from '@supabase/supabase-js';
-const url=process.env.NEXT_PUBLIC_SUPABASE_URL||'https://fuverjlynahjcgezeofd.supabase.co';
-const key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY||'';
-export const supabase=createClient(url,key);
-
 async function requestAdminData(path: string, init?: RequestInit) {
   const res = await fetch(path, {
     ...init,
@@ -24,18 +19,18 @@ function adminDataPath(table: string, params: Record<string, string | number | b
   return `/api/admin-data?${search.toString()}`;
 }
 
-export async function list(table:string, order='id', ascending=false){
+export async function list(table: string, order = 'id', ascending = false) {
   return requestAdminData(adminDataPath(table, { order, ascending }));
 }
 
-export async function add(table:string,row:any){
+export async function add(table: string, row: any) {
   await requestAdminData(adminDataPath(table), { method: 'POST', body: JSON.stringify(row) });
 }
 
-export async function updateRow(table:string,id:any,row:any){
+export async function updateRow(table: string, id: any, row: any) {
   await requestAdminData(adminDataPath(table, { id }), { method: 'PATCH', body: JSON.stringify(row) });
 }
 
-export async function remove(table:string,id:any){
+export async function remove(table: string, id: any) {
   await requestAdminData(adminDataPath(table, { id }), { method: 'DELETE' });
 }
